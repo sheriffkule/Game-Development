@@ -1,5 +1,6 @@
 :root {
     --bg: #0f1724;
+    --canvas: #071025;
     --wall: #e2e8f0;
     --player: #ef4444;
     --goal: #10b981;
@@ -61,7 +62,7 @@ label {
 
 input[type="range"] {
     -webkit-appearance: none;
-    -moz-apperance: none;
+    -moz-appearance: none;
     appearance: none;
     border-radius: 6px;
     height: 7px;
