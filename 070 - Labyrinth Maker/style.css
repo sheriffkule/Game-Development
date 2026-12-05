@@ -1,0 +1,134 @@
+:root {
+    --bg: #0f1724;
+    --wall: #e2e8f0;
+    --player: #ef4444;
+    --goal: #10b981;
+    --primary: #4361ee;
+    --secondary: #3f37c9;
+    --surface: #efefef;
+    --border-color: #cdd6df;
+    --success: #4bb543;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    background: var(--bg);
+    color: #cbd5e1;
+    font-family: system-ui, 'Segoe UI', sans-serif;
+}
+
+.wrap {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 30px;
+    flex-wrap: wrap;
+}
+
+canvas {
+    background: #071025;
+    box-shadow: 0 10px 30px rgb(2 6 23 / 0.6);
+    border-radius: 8px;
+}
+
+.panel {
+    min-width: 220px;
+    box-shadow: 4px 4px 12px rgb(255 255 255 / 0.1),
+    inset 0 0 8px rgb(255 255 255 / 0.1);
+    border: 1px solid rgb(255 255 255 / 0.2);
+    padding: 12px;
+    border-radius: 8px;
+}
+
+h1 {
+    font-size: 18px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgb(255 255 255 / 0.2);
+}
+
+label {
+    display: block;
+    margin-block: 8px;
+    font-size: 14px;
+}
+
+input[type="range"] {
+    -webkit-appearance: none;
+    -moz-apperance: none;
+    appearance: none;
+    border-radius: 6px;
+    height: 7px;
+    outline: transparent;
+    padding: 0;
+    margin-block: 0.75rem;
+    width: 100%;
+    margin-right: 10px;
+    border: 1px solid var(--border-color);
+}
+
+input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    background-color: var(--primary);
+    border-radius: 50%;
+    corner-shape: bevel scoop scoop bevel;
+    border: 1px solid var(--border-color);
+    height: 26px;
+    width: 26px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+input[type='range']::-webkit-slider-thumb:hover {
+    background-color: var(--secondary);
+    box-shadow: 0 0 5px var(--secondary);
+    clip-path: polygon(0% 20%, 60% 20%, 60% 0%, 100% 50%, 60% 100%, 60% 80%, 0% 80%);
+    corner-shape: unset;
+}
+
+.buttons {
+    margin-block: 16px;
+    padding-bottom: 16px;
+    display: flex;
+    justify-content: space-evenly;
+    border-bottom: 1px solid rgb(255 255 255 / 0.2);
+}
+
+button {
+    display: inline-block;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: none;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+    transition: all 0.25s ease-in-out;
+
+    &:hover {
+        transform: translateY(-2px) scaleY(1.05);
+        background: #1056ee;
+        box-shadow: 0 5px 15px rgb(255 255 255 / 0.2);
+    }
+    &:active {
+        transform: translateY(0) scaleY(1);
+    }
+}
+
+small {
+    color: #94a3b8;
+}
+
+.meta {
+    margin-top: 12px;
+}
+
+.controls p {
+    margin-block: 6px;
+}

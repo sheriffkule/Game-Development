@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Labyrinth Maker Game</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <canvas id="maze" width="700" height="700"></canvas>
+
+      <div class="panel">
+        <h1>Labyrinth Maker game</h1>
+
+        <div>
+          <label>Cols: <span id="colsLabel">25</span></label>
+          <input type="range" id="cols" min="10" max="50" value="25" />
+
+          <label>Rows: <span id="rowsLabel">25</span></label>
+          <input type="range" id="rows" min="10" max="50" value="25" />
+
+          <label>Cell size: <span id="cellLabel">28</span></label>
+          <input type="range" id="cellSize" min="8" max="40" value="28" />
+        </div>
+
+        <div class="buttons">
+          <button id="regen">Generate Maze</button>
+          <button id="reset">Reset Player</button>
+        </div>
+
+        <div class="meta">
+          <p>Controls: Arrow keys or WASD</p>
+          <p>Goal: Reach the green square</p>
+          <p>Time: <span id="timer">0.00</span></p>
+          <p>Moves: <span id="moves">0</span></p>
+          <div class="controls">
+            <p><small>Tip: increase cols/rows for a harder maze.</small></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
