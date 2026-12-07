@@ -6,7 +6,7 @@ class Game {
     this.worldSize = new Point(4000, 2000);
     this.screenSize = new Point(800, 400);
     this.world = new Point(-1200, -600);
-    this.snake = [];
+    this.snakes = [];
     this.food = [];
     this.bricks = [];
   }
@@ -111,7 +111,7 @@ class Game {
   }
 
   addSnake(name, id) {
-    this.snakes.push(new Snake(this.ctxSnake, name, id));
+    this.snakes.push(new SnakeAi(this.ctxSnake, name, id));
   }
 
   generateFoods(n) {
