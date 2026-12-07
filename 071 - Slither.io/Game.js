@@ -8,18 +8,33 @@ class Game {
     this.world = new Point(-1200, -600);
     this.snakes = [];
     this.food = [];
+    this.foods = this.food;
     this.bricks = [];
   }
 
   init() {
-    this.snake = new Snake(this.ctxSnake, 'Gicule, 0');
+    for (let snake of this.snakes) {
+      if (snake.timer) clearInterval(snake.timer);
+    }
+
+    this.snakes = [];
+    this.food = [];
+    this.foods = this.food;
+    this.bricks = [];
+    this.world = new Point(-1200, -600);
+
+    this.snake = new Snake(this.ctxSnake, 'Gicule', 0);
+    this.snakes.push(this.snake);
     for (let i = 0; i < 10; i++) {
       this.addSnake(ut.randomName(), 100);
     }
     this.generateFoods(1000);
+    this.generateBricks();
   }
 
   draw() {
+    if (!this.snake || this.snake.state !== 0) return;
+
     // Draw world
     this.drawWorld();
 
@@ -27,7 +42,8 @@ class Game {
     this.drawBricks();
 
     // Move yourself
-    if (this.snakes[0].state === 0) this.snakes[0].move();
+    this.snake.move();
+    if (this.snake.state !== 0) return;
 
     // Move other snakes
     for (let i = 1; i < this.snakes.length; i++) {
@@ -40,7 +56,7 @@ class Game {
     }
 
     // Draw score
-    this.snake.drawScore();
+    this.drawScore();
 
     // Draw map
     this.drawMap();
@@ -79,12 +95,14 @@ class Game {
 
     // Draw all player in map
     for (let i = 0; i < this.snakes.length; i++) {
-      let playerInMap = new Point(start.x + (mapSize.x / this.worldSize.x) * this.snakes[i].pos.x);
-      start.y + (mapSize.y / this.worldSize.y) * this.snakes[i].pos.y;
+      let playerInMap = new Point(
+        start.x + (mapSize.x / this.worldSize.x) * (this.snakes[i].pos.x - this.world.x),
+        start.y + (mapSize.y / this.worldSize.y) * (this.snakes[i].pos.y - this.world.y),
+      );
 
       this.ctxSnake.fillStyle = this.snakes[i].mainColor;
       this.ctxSnake.beginPath();
-      this.ctxSnake.arc(start.x + playerInMap.x, playerInMap.y + 10, 2, 0, Math.PI * 2);
+      this.ctxSnake.arc(playerInMap.x, playerInMap.y, 2, 0, Math.PI * 2);
       this.ctxSnake.fill();
     }
   }
@@ -116,7 +134,13 @@ class Game {
 
   generateFoods(n) {
     for (let i = 0; i < n; i++) {
-      this.food.push(new Food(this.ctxFood, ut.random(-1200 + 50, 2800 - 50)));
+      this.food.push(
+        new Food(
+          this.ctxFood,
+          ut.random(this.world.x + 50, this.world.x + this.worldSize.x - 50),
+          ut.random(this.world.y + 50, this.world.y + this.worldSize.y - 50),
+        ),
+      );
     }
   }
 

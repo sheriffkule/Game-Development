@@ -8,7 +8,7 @@ class SnakeAi extends Snake {
     this.length = ut.random(10, 50);
 
     this.arr = [];
-    this.arr.push(this.pos);
+    this.arr.push(new Point(this.pos.x, this.pos.y));
     for (let i = 1; i < this.length; i++) {
       this.arr.push(new Point(this.arr[i - 1].x, this.arr[i - 1].y));
     }
@@ -39,13 +39,9 @@ class SnakeAi extends Snake {
   move(player) {
     this.velocity.x = this.force * Math.cos(this.angle);
     this.velocity.y = this.force * Math.sin(this.angle);
-    for (let i = this.length - 1; i >= 0; i--) {
-      this.arr[i].x = this.arr[i - 1].x;
-      this.arr[i].y = this.arr[i - 1].y;
-
-      // Relative motion with player
-      this.arr[i].x -= player.velocity.x;
-      this.arr[i].y -= player.velocity.y;
+    for (let i = this.length - 1; i > 0; i--) {
+      this.arr[i].x = this.arr[i - 1].x - player.velocity.x;
+      this.arr[i].y = this.arr[i - 1].y - player.velocity.y;
 
       this.drawBody(this.arr[i].x, this.arr[i].y, i);
     }
@@ -62,7 +58,7 @@ class SnakeAi extends Snake {
     this.arr[0].y -= player.velocity.y;
 
     if (this.headType == 0) this.drawHeadOneEye();
-    else if (this.headType == 1) this.drawHeadTwoEyes();
+    else if (this.headType == 1) this.drawHeadTwoEye();
     else if (this.headType == 2) this.drawHeadTwoEyeBranch();
 
     this.ctx.beginPath();
@@ -91,11 +87,12 @@ class SnakeAi extends Snake {
 
   die() {
     this.state = 1;
+    if (this.timer) clearInterval(this.timer);
     for (let i = 0; i < this.arr.length; i += 3) {
       game.foods.push(new Food(game.ctxFood, this.arr[i].x, this.arr[i].y));
     }
     let index = game.snakes.indexOf(this);
-    game.snakes.splice(index, 1);
+    if (index !== -1) game.snakes.splice(index, 1);
   }
 
   checkCollisionSnake() {

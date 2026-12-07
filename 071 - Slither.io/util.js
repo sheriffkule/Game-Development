@@ -3,11 +3,10 @@ class Util {
 
   getMousePos(canvas, evt) {
     let rect = canvas.getBoundingClientRect();
-    let marginTop = canvas.style.marginTop;
-    let border = canvas.style.borderWidth;
-
-    let x = evt.clientX - rect.left;
-    let y = evt.clientY - rect.top - marginTop;
+    let scaleX = canvas.width / rect.width;
+    let scaleY = canvas.height / rect.height;
+    let x = (evt.clientX - rect.left) * scaleX;
+    let y = (evt.clientY - rect.top) * scaleY;
 
     return new Point(x, y);
   }
@@ -64,8 +63,6 @@ class Util {
   }
 
   getAngle(p1, p2) {
-    let d1 = this.getDistance(p1, new Point(0, canvas.height));
-    let d2 = this.getDistance(p2, new Point(0, canvas.height));
     return Math.atan2(p2.y - p1.y, p2.x - p1.x);
   }
 
@@ -74,7 +71,7 @@ class Util {
   }
 
   drawHexagon(ctx, size, x, y) {
-    let angle = 60;
+    let angle = (60 * Math.PI) / 180;
 
     ctx.beginPath();
     ctx.moveTo(x + size * Math.cos(0), y + size * Math.sin(0));

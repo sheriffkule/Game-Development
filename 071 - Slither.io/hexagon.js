@@ -8,6 +8,7 @@ class Hexagon {
     this.strokeStyle = 'black';
     this.lineWidth = 2;
     this.points = [];
+    let angle = (60 * Math.PI) / 180;
 
     let myGradient = this.ctx.createLinearGradient(
       this.x - this.size,

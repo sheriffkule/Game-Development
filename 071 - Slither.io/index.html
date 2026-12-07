@@ -15,6 +15,14 @@
       <canvas class="cnv" id="canvasHex" height="400" width="800"></canvas>
     </div>
 
+    <div id="game-over" role="dialog" aria-modal="true" aria-labelledby="game-over-title" hidden>
+      <div class="game-over-panel">
+        <h2 id="game-over-title">You died</h2>
+        <p>Your score is <span id="final-score">0</span>.</p>
+        <button id="restart-button" type="button">Try again</button>
+      </div>
+    </div>
+
     <script type="text/javascript" src="util.js"></script>
     <script type="text/javascript" src="point.js"></script>
     <script type="text/javascript" src="hexagon.js"></script>

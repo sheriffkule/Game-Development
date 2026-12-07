@@ -1,7 +1,7 @@
 body {
     text-align: center;
     overflow: auto;
-    padding: 5px;background-color: darkolivegreen;
+    padding: 5px;background-color: rgb(58, 78, 24);
 }
 
 #game {
@@ -31,4 +31,49 @@ body {
 #canvasSnake {
     background-color: transparent;
     z-index: 3;
+}
+
+#game-over {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgb(0 0 0 / 70%);
+    backdrop-filter: blur(4px);
+    opacity: 1;
+    transition: opacity 0.5s ease, backdrop-filter 0.5s ease, display 0.5s allow-discrete;
+
+    @starting-style {
+        opacity: 0;
+        backdrop-filter: blur(0px);
+    }
+}
+
+#game-over[hidden] {
+    display: none;
+    opacity: 0;
+    backdrop-filter: blur(0px);
+}
+
+.game-over-panel {
+    padding: 24px 32px;
+    color: white;
+    background: #17202a;
+    border: 1px solid white;
+    border-radius: 8px;
+    box-shadow: inset 0 0 8px rgb(255 255 255 / 0.3);
+}
+
+.game-over-panel button {
+    padding: 8px 36px;
+    cursor: pointer;
+    border: none;
+    transition: 0.2s ease-in-out;
+
+    &:hover {
+        color: white;
+        background-color: royalblue;
+    }
 }
