@@ -35,4 +35,82 @@ class SnakeAi extends Snake {
       count %= 30;
     }, 100);
   }
+
+  move(player) {
+    this.velocity.x = this.force * Math.cos(this.angle);
+    this.velocity.y = this.force * Math.sin(this.angle);
+    for (let i = this.length - 1; i >= 0; i--) {
+      this.arr[i].x = this.arr[i - 1].x;
+      this.arr[i].y = this.arr[i - 1].y;
+
+      // Relative motion with player
+      this.arr[i].x -= player.velocity.x;
+      this.arr[i].y -= player.velocity.y;
+
+      this.drawBody(this.arr[i].x, this.arr[i].y, i);
+    }
+
+    // Move head
+    this.arr[0].x += this.velocity.x;
+    this.arr[0].y += this.velocity.y;
+
+    this.pos.x += this.velocity.x;
+    this.pos.y += this.velocity.y;
+
+    // Relative motion with player
+    this.arr[0].x -= player.velocity.x;
+    this.arr[0].y -= player.velocity.y;
+
+    if (this.headType == 0) this.drawHeadOneEye();
+    else if (this.headType == 1) this.drawHeadTwoEyes();
+    else if (this.headType == 2) this.drawHeadTwoEyeBranch();
+
+    this.ctx.beginPath();
+    this.ctx.globalAlpha = 0.5;
+    this.ctx.fillStyle = 'white';
+    if (this.isDanger) this.ctx.fillStyle = 'red';
+    this.ctx.arc(this.pos.x, this.pos.y, this.shield, 0, Math.PI * 2);
+    this.ctx.fill();
+    this.ctx.globalAlpha = 1;
+
+    super.checkCollisionFood();
+    this.checkCollisionSnake();
+    this.checkBoundary();
+  }
+
+  checkBoundary() {
+    // left
+    if (this.arr[0].x < game.world.x) this.arr[0].x = game.world.x + game.worldSize.x;
+    // right
+    else if (this.arr[0].x > game.world.x + game.worldSize.x) this.arr[0].x = game.world.x;
+    // up
+    else if (this.arr[0].y < game.world.y) this.arr[0].y = game.world.y + game.worldSize.y;
+    // down
+    else if (this.arr[0].y > game.world.y + game.worldSize.y) this.arr[0].y = game.world.y;
+  }
+
+  die() {
+    this.state = 1;
+    for (let i = 0; i < this.arr.length; i += 3) {
+      game.foods.push(new Food(game.ctxFood, this.arr[i].x, this.arr[i].y));
+    }
+    let index = game.snakes.indexOf(this);
+    game.snakes.splice(index, 1);
+  }
+
+  checkCollisionSnake() {
+    let x = this.arr[0].x;
+    let y = this.arr[0].y;
+    for (let i = 0; i < game.snakes.length; i++) {
+      let s = game.snakes[i];
+      if (s !== this) {
+        for (let j = 0; j < s.arr.length; j++) {
+          // Death
+          if (ut.cirCollission(x, y, this.size, s.arr[j].x, s.arr[j].y, s.size)) {
+            this.die();
+          }
+        }
+      }
+    }
+  }
 }
