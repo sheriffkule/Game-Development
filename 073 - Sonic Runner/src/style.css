@@ -1,4 +1,7 @@
 body {
     margin: 0;
     background: #000;
+    box-sizing: border-box;
+    padding: 0;
+    overflow: hidden;
 }
