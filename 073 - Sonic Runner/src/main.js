@@ -1,5 +1,6 @@
 import k from './kaplayCtx.js';
 import game from './scenes/game.js';
+import gameover from './scenes/gameover.js';
 import mainMenu from './scenes/mainMenu.js';
 import './style.css';
 
@@ -42,6 +43,6 @@ k.scene('main-menu', mainMenu)
 
 k.scene('game', game)
 
-k.scene('gameover', () => {})
+k.scene('gameover', gameover)
 
 k.go('main-menu')
