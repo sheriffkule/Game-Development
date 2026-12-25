@@ -1,3 +1,4 @@
+import { makePlayer } from '../entities/player.js';
 import { setBackgroundColor, setMapColliders } from './roomUtils.js';
 
 export function room1(k, roomData) {
@@ -11,12 +12,36 @@ export function room1(k, roomData) {
 
   const map = k.add([k.pos(0, 0), k.sprite('room1')]);
   const colliders = [];
+  const positions = [];
+  const cameras = [];
+
   for (const layer of roomLayers) {
+    if (layer.name === 'cameras') {
+      cameras.push(...layer.objects);
+      continue;
+    }
+
+    if (layer.name === 'positions') {
+      positions.push(...layer.objects);
+      continue;
+    }
+
     if (layer.name === 'colliders') {
       colliders.push(...layer.objects);
-      break;
     }
   }
 
   setMapColliders(k, map, colliders);
+  setCameraZones(k, map, cameras);
+
+  const player = map.add(makePlayer(k));
+
+  for (const position of positions) {
+    if (position.name === 'player') {
+      player.setPosition(position.x, position.y);
+      player.setControls();
+      player.setEvents();
+      player.enablePassthrough();
+    }
+  }
 }
